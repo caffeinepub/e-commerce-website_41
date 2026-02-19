@@ -1,0 +1,19 @@
+{
+  "frontend/src/App.tsx": "Main application component that sets up React Router with routes for product catalog, product detail, cart, checkout, and order confirmation pages, wrapped with CartProvider for global cart state management.",
+  "frontend/src/components/Layout.tsx": "Layout wrapper component providing consistent header with logo and navigation, main content area with Outlet for route rendering, and footer with branding, links, social icons, and Caffeine attribution.",
+  "frontend/src/components/CartIcon.tsx": "Shopping cart icon component displaying in the header with a badge showing the current number of items in the cart, linking to the cart page.",
+  "frontend/src/components/ProductCard.tsx": "Reusable product card component displaying product image, name, truncated description, price, and stock status with hover effects and navigation to product detail page.",
+  "frontend/src/components/CategoryFilter.tsx": "Category filter component with visual category buttons including images for Electronics, Clothing, Home, and All Products, triggering category filtering via callback.",
+  "frontend/src/components/SearchBar.tsx": "Debounced search input component with search icon and clear button that triggers search callback after user stops typing.",
+  "frontend/src/pages/ProductCatalog.tsx": "Main product catalog page displaying hero banner, search bar, category filters, and responsive product grid with loading states and empty state handling.",
+  "frontend/src/pages/ProductDetail.tsx": "Product detail page showing full product information including images, description, price, stock status, quantity selector, and add-to-cart functionality.",
+  "frontend/src/pages/Cart.tsx": "Shopping cart page displaying all cart items with product details, quantity controls, remove buttons, order summary, and checkout navigation.",
+  "frontend/src/pages/Checkout.tsx": "Checkout page with shipping information form validation, order summary display, and order completion functionality.",
+  "frontend/src/pages/OrderConfirmation.tsx": "Order confirmation page displaying success message and next steps after successful order placement.",
+  "frontend/src/context/CartContext.tsx": "React Context provider managing cart state including items, loading states, and operations (add, update, remove, complete order) with localStorage-based customer ID generation.",
+  "frontend/src/hooks/useCart.ts": "Custom hook providing convenient access to CartContext for cart operations and state in components.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for fetching products, searching, and filtering by category from the backend with proper caching and loading states.",
+  "frontend/src/utils/imageHelpers.ts": "Utility functions and constants for constructing image paths from the public assets directory for logos, banners, and product images.",
+  "frontend/src/index.css": "Global styles with OKLCH color system defining warm earth tone palette (terracotta, cream, sage, charcoal) for both light and dark modes with semantic color tokens.",
+  "frontend/tailwind.config.js": "Tailwind configuration extending theme with custom warm earth tone colors (terracotta, cream, sage, charcoal), typography settings, and design tokens matching the OKLCH color system."
+}

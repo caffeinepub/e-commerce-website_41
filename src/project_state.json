@@ -1,0 +1,95 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "E-commerce website",
+  "architectural_notes": [],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- E-commerce logo featuring a minimalist shopping bag icon in terracotta (logo.dim_200x200.png)\n- Hero banner showing curated product lifestyle with warm lighting (hero-banner.dim_1400x500.png)\n- Electronics category banner with sleek gadgets on cream background (category-electronics.dim_800x300.png)\n- Clothing category banner with fashion items in natural lighting (category-clothing.dim_800x300.png)\n- Home decor category banner showing cozy interior products (category-home.dim_800x300.png)\n- Modern wireless headphones product photo on clean background (product-headphones.dim_600x600.png)\n- Designer casual jacket product photo (product-jacket.dim_600x600.png)\n- Minimalist ceramic vase product photo (product-vase.dim_600x600.png)\n- Stainless steel smartwatch product photo (product-watch.dim_600x600.png)\n- Leather crossbody bag product photo (product-bag.dim_600x600.png)\n- Contemporary table lamp product photo (product-lamp.dim_600x600.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-a-product-catalog-page-displaying-products-with-images-names-prices-and-descriptions-in-a-grid-layout",
+      "title": "Create a product catalog page displaying products with images, names, prices, and descriptions in a grid layout",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-shopping-cart-system-where-users-can-add-products-view-cart-contents-update-quantities-and-remove-items",
+      "title": "Implement a shopping cart system where users can add products, view cart contents, update quantities, and remove items",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-product-detail-page-that-shows-full-product-information-including-multiple-images-detailed-description-price-and-an-add-to-cart-button",
+      "title": "Create a product detail page that shows full product information including multiple images, detailed description, price, and an add-to-cart button",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-checkout-flow-that-collects-shipping-information-name-address-email-and-displays-order-summary",
+      "title": "Create a checkout flow that collects shipping information (name, address, email) and displays order summary",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-product-category-filtering-and-search-functionality-to-help-users-find-products",
+      "title": "Add product category filtering and search functionality to help users find products",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-design-a-cohesive-visual-theme-using-warm-earth-tones-terracotta-cream-sage-green-with-clean-typography-and-spacious-layouts-for-a-modern-trustworthy-e-commerce-experience",
+      "title": "Design a cohesive visual theme using warm earth tones (terracotta, cream, sage green) with clean typography and spacious layouts for a modern, trustworthy e-commerce experience",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-render-generated-product-images-category-banners-and-logo-as-static-assets-from-frontend-public-assets-generated",
+      "title": "Render generated product images, category banners, and logo as static assets from frontend/public/assets/generated",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Create e-commerce website",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Implement backend data models for products including id, name, description, price, image URLs, stock quantity, and category",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Implement order management in the backend to store completed orders with customer information, ordered items, quantities, and total price",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "E-commerce Website",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

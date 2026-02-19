@@ -1,0 +1,195 @@
+{
+  "kind": "build_request",
+  "title": "Create e-commerce website",
+  "projectName": "Commerce Hub",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a product catalog page displaying products with images, names, prices, and descriptions in a grid layout",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "E commarce website need to create"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Products are displayed in a responsive grid layout",
+        "Each product shows an image, name, price, and short description",
+        "Product images are clickable to view details"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement a shopping cart system where users can add products, view cart contents, update quantities, and remove items",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "E commarce website need to create"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can add products to cart from the catalog",
+        "Cart displays all added items with quantities and subtotals",
+        "Users can increase, decrease, or remove items from cart",
+        "Cart shows the total price of all items"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Create a product detail page that shows full product information including multiple images, detailed description, price, and an add-to-cart button",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "E commarce website need to create"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Clicking a product navigates to its detail page",
+        "Detail page shows complete product information",
+        "Users can add the product to cart from the detail page"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Implement backend data models for products including id, name, description, price, image URLs, stock quantity, and category",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "E commarce website need to create"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Product type is defined in Motoko with all necessary fields",
+        "Products can be stored and retrieved from the backend",
+        "Stock quantity is tracked and updated when items are added to cart"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Create a checkout flow that collects shipping information (name, address, email) and displays order summary",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "E commarce website need to create"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can proceed to checkout from the cart",
+        "Checkout form validates required shipping fields",
+        "Order summary shows all items and total before confirmation"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Implement order management in the backend to store completed orders with customer information, ordered items, quantities, and total price",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "E commarce website need to create"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Orders are persisted in the backend upon checkout completion",
+        "Each order includes customer details and line items",
+        "Orders can be retrieved by order ID"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Add product category filtering and search functionality to help users find products",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "E commarce website need to create"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can filter products by category",
+        "Search input filters products by name or description",
+        "Filtered results update the product display in real-time"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Design a cohesive visual theme using warm earth tones (terracotta, cream, sage green) with clean typography and spacious layouts for a modern, trustworthy e-commerce experience",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Color palette is applied consistently across all pages",
+        "Typography hierarchy is clear and readable",
+        "Layout spacing creates a professional, uncluttered appearance"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Render generated product images, category banners, and logo as static assets from frontend/public/assets/generated",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Generated images are served from the public assets directory",
+        "Images are properly sized and optimized for web display",
+        "All generated assets are referenced correctly in components"
+      ]
+    }
+  ],
+  "constraints": [
+    "Use only Motoko for backend implementation",
+    "Frontend must use React with TypeScript and Tailwind CSS",
+    "Do not modify immutable frontend paths: useInternetIdentity, useActor, main.tsx, and ui components"
+  ],
+  "nonGoals": [
+    "Payment gateway integration (Stripe or other)",
+    "User authentication beyond Internet Identity",
+    "Inventory management dashboard",
+    "Email notifications for orders",
+    "Product reviews and ratings",
+    "Wishlist functionality",
+    "Multi-vendor marketplace features"
+  ],
+  "imageRequirements": {
+    "required": [
+      "E-commerce logo featuring a minimalist shopping bag icon in terracotta (logo.dim_200x200.png)",
+      "Hero banner showing curated product lifestyle with warm lighting (hero-banner.dim_1400x500.png)",
+      "Electronics category banner with sleek gadgets on cream background (category-electronics.dim_800x300.png)",
+      "Clothing category banner with fashion items in natural lighting (category-clothing.dim_800x300.png)",
+      "Home decor category banner showing cozy interior products (category-home.dim_800x300.png)",
+      "Modern wireless headphones product photo on clean background (product-headphones.dim_600x600.png)",
+      "Designer casual jacket product photo (product-jacket.dim_600x600.png)",
+      "Minimalist ceramic vase product photo (product-vase.dim_600x600.png)",
+      "Stainless steel smartwatch product photo (product-watch.dim_600x600.png)",
+      "Leather crossbody bag product photo (product-bag.dim_600x600.png)",
+      "Contemporary table lamp product photo (product-lamp.dim_600x600.png)"
+    ],
+    "edits": []
+  }
+}

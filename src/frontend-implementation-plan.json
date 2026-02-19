@@ -1,0 +1,170 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Commerce Hub Frontend Implementation",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Create a product catalog page displaying products with images, names, prices, and descriptions in a grid layout",
+      "acceptanceCriteria": [
+        "Products are displayed in a responsive grid layout",
+        "Each product shows an image, name, price, and short description",
+        "Product images are clickable to view details"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/ProductCatalog.tsx",
+          "operation": "create",
+          "description": "Create product catalog page component that fetches products from backend using the backendInterface, displays them in a responsive grid layout with product images (served from frontend/public/assets/generated/ for generated products like product-headphones.dim_600x600.png, product-jacket.dim_600x600.png, product-vase.dim_600x600.png, product-watch.dim_600x600.png, product-bag.dim_600x600.png, product-lamp.dim_600x600.png), names, prices (converted from bigint), and descriptions. Each product card is clickable and navigates to the product detail page. Include loading and error states. Display hero banner image from frontend/public/assets/generated/hero-banner.dim_1400x500.png at the top of the page."
+        },
+        {
+          "path": "frontend/src/components/ProductCard.tsx",
+          "operation": "create",
+          "description": "Create reusable ProductCard component that displays a single product with image, name, price formatted as currency, and truncated description. The card is clickable and uses React Router Link to navigate to product detail page. Style with Tailwind CSS for hover effects and responsive design."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Implement a shopping cart system where users can add products, view cart contents, update quantities, and remove items",
+      "acceptanceCriteria": [
+        "Users can add products to cart from the catalog",
+        "Cart displays all added items with quantities and subtotals",
+        "Users can increase, decrease, or remove items from cart",
+        "Cart shows the total price of all items"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/context/CartContext.tsx",
+          "operation": "create",
+          "description": "Create React Context for cart state management. Provide functions to add items to cart (calls backend addToCart method), fetch cart items (calls backend getCart method), update quantities, remove items, and calculate totals. Use a customer ID (can be a generated UUID stored in localStorage for anonymous users). Handle bigint conversions for productId and quantity. Include loading and error states."
+        },
+        {
+          "path": "frontend/src/pages/Cart.tsx",
+          "operation": "create",
+          "description": "Create cart page component that consumes CartContext to display all cart items with product details fetched via backend getProduct method. Show product images, names, prices, quantities with increment/decrement buttons, subtotals, and a total price. Include remove item functionality and a checkout button that navigates to the checkout page. Handle empty cart state with a message and link back to catalog."
+        },
+        {
+          "path": "frontend/src/components/CartIcon.tsx",
+          "operation": "create",
+          "description": "Create cart icon component that displays in the header/navigation showing the current cart item count. Clicking it navigates to the cart page. Use CartContext to get item count. Style with Tailwind CSS and include a badge for the count."
+        },
+        {
+          "path": "frontend/src/hooks/useCart.ts",
+          "operation": "create",
+          "description": "Create custom hook that wraps CartContext access for convenient usage in components. Export methods for adding to cart, removing items, updating quantities, and accessing cart state."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Create a product detail page that shows full product information including multiple images, detailed description, price, and an add-to-cart button",
+      "acceptanceCriteria": [
+        "Clicking a product navigates to its detail page",
+        "Detail page shows complete product information",
+        "Users can add the product to cart from the detail page"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/ProductDetail.tsx",
+          "operation": "create",
+          "description": "Create product detail page component that fetches a single product by ID from backend using getProduct method. Display product name, all images from imageUrls array (including generated images from frontend/public/assets/generated/), full description, price formatted as currency, stock status based on stockQuantity, and category. Include an add-to-cart button with quantity selector that calls CartContext add method. Use React Router useParams to get product ID from URL. Include loading, error, and not-found states. Style with Tailwind CSS for a professional layout."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Create a checkout flow that collects shipping information (name, address, email) and displays order summary",
+      "acceptanceCriteria": [
+        "Users can proceed to checkout from the cart",
+        "Checkout form validates required shipping fields",
+        "Order summary shows all items and total before confirmation"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/Checkout.tsx",
+          "operation": "create",
+          "description": "Create checkout page component with a form collecting customer name, email, and shipping address (street, city, state, postal code). Use React Hook Form or controlled components for form state and validation (required fields, email format). Display order summary showing all cart items with quantities, prices, and total. Include a place order button that calls backend completeOrder method with the customer ID. On success, navigate to order confirmation page. Handle validation errors and backend errors. Style with Tailwind CSS."
+        },
+        {
+          "path": "frontend/src/pages/OrderConfirmation.tsx",
+          "operation": "create",
+          "description": "Create order confirmation page that displays a success message after checkout completion. Show order details if available from navigation state or fetch using backend getOrders method. Include a link to return to the product catalog. Style with Tailwind CSS using warm earth tones."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Update App component to wrap the application with CartContext provider. Configure React Router with routes for ProductCatalog (default/home route at /), ProductDetail (at /product/:id with product ID parameter), Cart (at /cart), Checkout (at /checkout), and OrderConfirmation (at /order-confirmation) pages. Wrap all routes with the Layout component. Ensure all routes are accessible and properly nested."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Add product category filtering and search functionality to help users find products",
+      "acceptanceCriteria": [
+        "Users can filter products by category",
+        "Search input filters products by name or description",
+        "Filtered results update the product display in real-time"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/ProductCatalog.tsx",
+          "operation": "modify",
+          "description": "Add category filter dropdown and search input to the ProductCatalog component. When a category is selected, call backend filterProductsByCategory method. When search text is entered (with debouncing), call backend searchProducts method. Update the product grid to display filtered results. Include a clear filters option to reset to all products. Style filter controls with Tailwind CSS and position them above the product grid."
+        },
+        {
+          "path": "frontend/src/components/CategoryFilter.tsx",
+          "operation": "create",
+          "description": "Create reusable category filter component that displays category buttons or a dropdown (Electronics, Clothing, Home) based on the categories in the backend. Each category shows a banner image from frontend/public/assets/generated/category-electronics.dim_800x300.png, frontend/public/assets/generated/category-clothing.dim_800x300.png, or frontend/public/assets/generated/category-home.dim_800x300.png. Clicking a category triggers filtering via callback prop. Style with Tailwind CSS using the warm earth tone palette."
+        },
+        {
+          "path": "frontend/src/components/SearchBar.tsx",
+          "operation": "create",
+          "description": "Create search bar component with debounced input that triggers search callback prop after user stops typing (300-500ms delay). Include a search icon and clear button. Style with Tailwind CSS for a clean, modern appearance."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Design a cohesive visual theme using warm earth tones (terracotta, cream, sage green) with clean typography and spacious layouts for a modern, trustworthy e-commerce experience",
+      "acceptanceCriteria": [
+        "Color palette is applied consistently across all pages",
+        "Typography hierarchy is clear and readable",
+        "Layout spacing creates a professional, uncluttered appearance"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Define CSS custom properties for the warm earth tone color palette: terracotta (#E07856 or similar), cream (#F5F5DC or similar), sage green (#9CAF88 or similar), and complementary neutrals. Set base typography styles with clear hierarchy using font-size, font-weight, and line-height. Apply these colors to Tailwind's theme extension if needed. Ensure consistent spacing scale for margins and padding."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind theme to include custom colors matching the warm earth tone palette: terracotta as primary, cream as background, sage green as accent, plus neutral grays. Configure typography plugin if needed for better font hierarchy. Set spacing scale and container settings for consistent, spacious layouts."
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "create",
+          "description": "Create layout component that wraps all pages with consistent header (including logo from frontend/public/assets/generated/logo.dim_200x200.png, navigation links to catalog and cart via React Router Link components, CartIcon component), footer, and main content area. Apply the warm earth tone theme with cream background, terracotta accents, and sage green highlights. Use Tailwind CSS for responsive design and spacious padding/margins. Ensure the layout is used by all routes in the application."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Render generated product images, category banners, and logo as static assets from frontend/public/assets/generated",
+      "acceptanceCriteria": [
+        "Generated images are served from the public assets directory",
+        "Images are properly sized and optimized for web display",
+        "All generated assets are referenced correctly in components"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/utils/imageHelpers.ts",
+          "operation": "create",
+          "description": "Create utility functions for constructing image paths from the public assets directory. Include a function that takes a filename and returns the full path to /assets/generated/<filename> for use in src attributes. Export constants for commonly used images: logo (logo.dim_200x200.png), hero banner (hero-banner.dim_1400x500.png), category banners (category-electronics.dim_800x300.png, category-clothing.dim_800x300.png, category-home.dim_800x300.png), and product images (product-headphones.dim_600x600.png, product-jacket.dim_600x600.png, product-vase.dim_600x600.png, product-watch.dim_600x600.png, product-bag.dim_600x600.png, product-lamp.dim_600x600.png). These are used in components to reference static assets correctly."
+        }
+      ]
+    }
+  ]
+}

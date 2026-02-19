@@ -1,0 +1,141 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-product-catalog-page-displaying-products-with-images-names-prices-and-descriptions-in-a-grid-layout",
+      "featureTitle": "Create a product catalog page displaying products with images, names, prices, and descriptions in a grid layout",
+      "files": [
+        "frontend/src/components/ProductCard.tsx",
+        "frontend/src/pages/ProductCatalog.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-shopping-cart-system-where-users-can-add-products-view-cart-contents-update-quantities-and-remove-items",
+      "featureTitle": "Implement a shopping cart system where users can add products, view cart contents, update quantities, and remove items",
+      "files": [
+        "frontend/src/components/CartIcon.tsx",
+        "frontend/src/context/CartContext.tsx",
+        "frontend/src/hooks/useCart.ts",
+        "frontend/src/pages/Cart.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-product-detail-page-that-shows-full-product-information-including-multiple-images-detailed-description-price-and-an-add-to-cart-button",
+      "featureTitle": "Create a product detail page that shows full product information including multiple images, detailed description, price, and an add-to-cart button",
+      "files": [
+        "frontend/src/pages/ProductDetail.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-checkout-flow-that-collects-shipping-information-name-address-email-and-displays-order-summary",
+      "featureTitle": "Create a checkout flow that collects shipping information (name, address, email) and displays order summary",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/Checkout.tsx",
+        "frontend/src/pages/OrderConfirmation.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-product-category-filtering-and-search-functionality-to-help-users-find-products",
+      "featureTitle": "Add product category filtering and search functionality to help users find products",
+      "files": [
+        "frontend/src/components/CategoryFilter.tsx",
+        "frontend/src/components/SearchBar.tsx",
+        "frontend/src/pages/ProductCatalog.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-design-a-cohesive-visual-theme-using-warm-earth-tones-terracotta-cream-sage-green-with-clean-typography-and-spacious-layouts-for-a-modern-trustworthy-e-commerce-experience",
+      "featureTitle": "Design a cohesive visual theme using warm earth tones (terracotta, cream, sage green) with clean typography and spacious layouts for a modern, trustworthy e-commerce experience",
+      "files": [
+        "frontend/src/components/Layout.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-render-generated-product-images-category-banners-and-logo-as-static-assets-from-frontend-public-assets-generated",
+      "featureTitle": "Render generated product images, category banners, and logo as static assets from frontend/public/assets/generated",
+      "files": [
+        "frontend/src/utils/imageHelpers.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-9"
+      ],
+      "confidence": "high"
+    }
+  ]
+}
